@@ -1,8 +1,19 @@
 package edu.northeastern.cs3100.sceneitall.config;
 
+import edu.northeastern.cs3100.sceneitall.adapter.homeassistant.HomeAssistantConfig;
+import edu.northeastern.cs3100.sceneitall.adapter.homeassistant.HomeAssistantDeviceGateway;
 import edu.northeastern.cs3100.sceneitall.adapter.inmemory.*;
+import edu.northeastern.cs3100.sceneitall.adapter.lutron.LutronLeapConfig;
+import edu.northeastern.cs3100.sceneitall.adapter.lutron.LutronLeapConnection;
+import edu.northeastern.cs3100.sceneitall.adapter.lutron.LutronLeapDeviceGateway;
 import edu.northeastern.cs3100.sceneitall.domain.port.*;
 import edu.northeastern.cs3100.sceneitall.domain.service.*;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 /**
  * Composition root: wires ports to adapters and creates services.
@@ -18,6 +29,8 @@ public class AppConfig {
     private AreaRepository areaRepository;
     private SceneRepository sceneRepository;
     private AutomationRepository automationRepository;
+    private TimeProvider timeProvider;
+    private LocationProvider locationProvider;
 
     // Services
     private DeviceService deviceService;
@@ -32,20 +45,36 @@ public class AppConfig {
     }
 
     private void wireAdapters() {
+        // Shared ports used by all adapter types
+        areaRepository = new InMemoryAreaRepository();
+        sceneRepository = new InMemorySceneRepository();
+        automationRepository = new InMemoryAutomationRepository();
+
+        // Default TimeProvider using system clock
+        timeProvider = new SystemTimeProvider();
+
+        // Default LocationProvider (demo location: Boston)
+        locationProvider = new DefaultLocationProvider();
+
         switch (adapterType) {
             case IN_MEMORY -> {
                 deviceGateway = new InMemoryDeviceGateway();
-                areaRepository = new InMemoryAreaRepository();
-                sceneRepository = new InMemorySceneRepository();
-                automationRepository = new InMemoryAutomationRepository();
             }
             case HOME_ASSISTANT -> {
-                // TODO: HomeAssistantDeviceGateway + JSON repositories
-                throw new UnsupportedOperationException("Home Assistant adapter not yet implemented");
+                String baseUrl = System.getProperty("sceneitall.ha.url", "http://homeassistant.local:8123");
+                String token = System.getProperty("sceneitall.ha.token", "");
+                HomeAssistantConfig haConfig = new HomeAssistantConfig(baseUrl, token);
+                deviceGateway = new HomeAssistantDeviceGateway(haConfig);
             }
             case LUTRON -> {
-                // TODO: LutronLeapDeviceGateway + JSON repositories
-                throw new UnsupportedOperationException("Lutron LEAP adapter not yet implemented");
+                String host = System.getProperty("sceneitall.lutron.host", "192.168.1.100");
+                int port = Integer.parseInt(System.getProperty("sceneitall.lutron.port", "8081"));
+                String certPath = System.getProperty("sceneitall.lutron.cert", "lutron-cert.p12");
+                String keyPath = System.getProperty("sceneitall.lutron.key", "lutron-key.pem");
+                String caPath = System.getProperty("sceneitall.lutron.ca", "lutron-ca.crt");
+                LutronLeapConfig lutronConfig = new LutronLeapConfig(host, port, certPath, keyPath, caPath);
+                LutronLeapConnection connection = new LutronLeapConnection(lutronConfig);
+                deviceGateway = new LutronLeapDeviceGateway(connection);
             }
         }
     }
@@ -54,7 +83,7 @@ public class AppConfig {
         deviceService = new DeviceService(deviceGateway, areaRepository);
         areaService = new AreaService(areaRepository);
         sceneService = new SceneService(sceneRepository, areaRepository, deviceGateway);
-        automationService = new AutomationService(automationRepository, null, null); // TODO: TimeProvider, LocationProvider
+        automationService = new AutomationService(automationRepository, timeProvider, locationProvider);
     }
 
     public DeviceGatewayPort deviceGateway() { return deviceGateway; }
@@ -66,4 +95,42 @@ public class AppConfig {
     public AreaService areaService() { return areaService; }
     public SceneService sceneService() { return sceneService; }
     public AutomationService automationService() { return automationService; }
+
+    /**
+     * System clock TimeProvider implementation.
+     */
+    private static class SystemTimeProvider implements TimeProvider {
+        @Override
+        public Instant now() { return Instant.now(); }
+
+        @Override
+        public ZonedDateTime zonedNow(ZoneId zone) { return ZonedDateTime.now(zone); }
+
+        @Override
+        public LocalTime sunrise(LocalDate date, double latitude, double longitude) {
+            // Simplified sunrise calculation (approximate for demo)
+            // Real implementation would use a solar position algorithm
+            return LocalTime.of(6, 30);
+        }
+
+        @Override
+        public LocalTime sunset(LocalDate date, double latitude, double longitude) {
+            // Simplified sunset calculation (approximate for demo)
+            return LocalTime.of(18, 30);
+        }
+    }
+
+    /**
+     * Default location provider (Boston, MA for demo purposes).
+     */
+    private static class DefaultLocationProvider implements LocationProvider {
+        @Override
+        public boolean isUserHome() { return true; }
+
+        @Override
+        public double homeLatitude() { return 42.3601; }
+
+        @Override
+        public double homeLongitude() { return -71.0589; }
+    }
 }

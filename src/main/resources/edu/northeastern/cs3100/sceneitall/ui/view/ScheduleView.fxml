@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.northeastern.cs3100.sceneitall.ui.controller.ScheduleController"
+      spacing="12" styleClass="schedule-view"
+      accessibleText="Schedule and Automation Rules">
+
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Automation Rules" styleClass="section-title"
+               accessibleText="Automation Rules section heading"
+               accessibleHelp="List of all automation rules configured in the system"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="addRuleBtn" text="+ Add Rule" styleClass="primary-button"
+                onAction="#onAddRule"
+                accessibleText="Add new automation rule"
+                accessibleHelp="Opens editor to create a new automation rule"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Status message -->
+    <Label fx:id="statusLabel" styleClass="status-label"
+           accessibleText="Status message"
+           accessibleHelp="Displays the result of the last operation"/>
+
+    <!-- Rule list -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                accessibleText="Automation rules list"
+                accessibleHelp="Scrollable list of all automation rules">
+        <VBox fx:id="rulesContainer" spacing="8">
+            <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+        </VBox>
+    </ScrollPane>
+
+</VBox>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.northeastern.cs3100.sceneitall.ui.controller.AutomationRuleEditorController"
+      spacing="12" styleClass="editor-view"
+      accessibleText="Automation Rule Editor">
+
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <!-- Rule name -->
+    <Label text="Rule Name" styleClass="field-label"
+           accessibleText="Rule name label"
+           accessibleHelp="Enter a descriptive name for this automation rule"/>
+    <TextField fx:id="ruleNameField" promptText="e.g., Evening Lights"
+               accessibleText="Rule name input"
+               accessibleHelp="Type a name for this automation rule"/>
+
+    <Separator/>
+
+    <!-- Trigger selection -->
+    <Label text="Trigger" styleClass="section-label"
+           accessibleText="Trigger configuration section"
+           accessibleHelp="Choose when this automation rule should activate"/>
+    <ComboBox fx:id="triggerTypeCombo" maxWidth="Infinity"
+              accessibleText="Trigger type selection"
+              accessibleHelp="Select the type of trigger: time-based, sunset, sunrise, or geofencing"/>
+
+    <!-- Time-based trigger options -->
+    <VBox fx:id="timeOptions" spacing="8" managed="false" visible="false">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Hour:" accessibleText="Hour label" accessibleHelp="Hour component of the trigger time"/>
+            <Spinner fx:id="hourSpinner" prefWidth="80"
+                     accessibleText="Hour spinner"
+                     accessibleHelp="Select the hour from 0 to 23"/>
+            <Label text="Minute:" accessibleText="Minute label" accessibleHelp="Minute component of the trigger time"/>
+            <Spinner fx:id="minuteSpinner" prefWidth="80"
+                     accessibleText="Minute spinner"
+                     accessibleHelp="Select the minute from 0 to 59"/>
+        </HBox>
+        <Label text="Days of Week:" accessibleText="Days of week label"
+               accessibleHelp="Select which days this rule should trigger"/>
+        <HBox spacing="6">
+            <CheckBox fx:id="monCheck" text="Mon" accessibleText="Monday" accessibleHelp="Enable trigger on Mondays"/>
+            <CheckBox fx:id="tueCheck" text="Tue" accessibleText="Tuesday" accessibleHelp="Enable trigger on Tuesdays"/>
+            <CheckBox fx:id="wedCheck" text="Wed" accessibleText="Wednesday" accessibleHelp="Enable trigger on Wednesdays"/>
+            <CheckBox fx:id="thuCheck" text="Thu" accessibleText="Thursday" accessibleHelp="Enable trigger on Thursdays"/>
+            <CheckBox fx:id="friCheck" text="Fri" accessibleText="Friday" accessibleHelp="Enable trigger on Fridays"/>
+            <CheckBox fx:id="satCheck" text="Sat" accessibleText="Saturday" accessibleHelp="Enable trigger on Saturdays"/>
+            <CheckBox fx:id="sunCheck" text="Sun" accessibleText="Sunday" accessibleHelp="Enable trigger on Sundays"/>
+        </HBox>
+    </VBox>
+
+    <!-- Sunset/Sunrise offset -->
+    <VBox fx:id="sunOptions" spacing="8" managed="false" visible="false">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Offset (minutes):"
+                   accessibleText="Offset minutes label"
+                   accessibleHelp="Minutes before (negative) or after (positive) sunset or sunrise"/>
+            <Spinner fx:id="offsetSpinner" prefWidth="100"
+                     accessibleText="Offset spinner"
+                     accessibleHelp="Select offset in minutes from minus 60 to plus 60"/>
+        </HBox>
+    </VBox>
+
+    <!-- Geofence options -->
+    <VBox fx:id="geofenceOptions" spacing="8" managed="false" visible="false">
+        <HBox spacing="12">
+            <RadioButton fx:id="arriveRadio" text="Arrive Home"
+                         accessibleText="Arrive home trigger"
+                         accessibleHelp="Trigger when user arrives at home"/>
+            <RadioButton fx:id="leaveRadio" text="Leave Home"
+                         accessibleText="Leave home trigger"
+                         accessibleHelp="Trigger when user leaves home"/>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Action selection -->
+    <Label text="Action" styleClass="section-label"
+           accessibleText="Action configuration section"
+           accessibleHelp="Choose what this automation rule should do when triggered"/>
+    <ComboBox fx:id="actionTypeCombo" maxWidth="Infinity"
+              accessibleText="Action type selection"
+              accessibleHelp="Select the action: activate scene, control device, or turn off area"/>
+
+    <!-- Activate scene options -->
+    <VBox fx:id="sceneOptions" spacing="8" managed="false" visible="false">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Scene:" accessibleText="Scene label" accessibleHelp="Select which scene to activate"/>
+            <ComboBox fx:id="sceneCombo" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                      accessibleText="Scene picker"
+                      accessibleHelp="Choose the scene to activate"/>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Area (optional):" accessibleText="Area label"
+                   accessibleHelp="Optionally limit scene activation to a specific area"/>
+            <ComboBox fx:id="sceneAreaCombo" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                      accessibleText="Area picker for scene"
+                      accessibleHelp="Choose an area, or leave blank for all areas"/>
+        </HBox>
+        <CheckBox fx:id="cascadeCheck" text="Cascade to child areas"
+                  accessibleText="Cascade to child areas"
+                  accessibleHelp="When checked, the scene also activates in nested child areas"/>
+    </VBox>
+
+    <!-- Control device options -->
+    <VBox fx:id="deviceOptions" spacing="8" managed="false" visible="false">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Device:" accessibleText="Device label" accessibleHelp="Select which device to control"/>
+            <ComboBox fx:id="deviceCombo" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                      accessibleText="Device picker"
+                      accessibleHelp="Choose the device to control"/>
+        </HBox>
+    </VBox>
+
+    <!-- Turn off area options -->
+    <VBox fx:id="areaOptions" spacing="8" managed="false" visible="false">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Area:" accessibleText="Area label" accessibleHelp="Select which area to turn off"/>
+            <ComboBox fx:id="areaCombo" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                      accessibleText="Area picker for turn off"
+                      accessibleHelp="Choose the area whose devices will be turned off"/>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Preview -->
+    <Label text="Preview" styleClass="section-label"
+           accessibleText="Rule preview section"
+           accessibleHelp="Shows a natural language description of the rule being configured"/>
+    <Label fx:id="previewLabel" wrapText="true" styleClass="preview-text"
+           accessibleText="Rule preview description"
+           accessibleHelp="Live preview of what this rule will do"/>
+
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <!-- Status -->
+    <Label fx:id="statusLabel" styleClass="status-label"
+           accessibleText="Editor status message"
+           accessibleHelp="Displays the result of save or delete operations"/>
+
+    <!-- Buttons -->
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button fx:id="deleteBtn" text="Delete" styleClass="danger-button"
+                onAction="#onDelete"
+                accessibleText="Delete this rule"
+                accessibleHelp="Permanently removes this automation rule"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="cancelBtn" text="Cancel" styleClass="secondary-button"
+                onAction="#onCancel"
+                accessibleText="Cancel editing"
+                accessibleHelp="Discards changes and closes the editor"/>
+        <Button fx:id="saveBtn" text="Save" styleClass="primary-button"
+                onAction="#onSave"
+                accessibleText="Save this rule"
+                accessibleHelp="Saves the automation rule configuration"/>
+    </HBox>
+
+</VBox>
