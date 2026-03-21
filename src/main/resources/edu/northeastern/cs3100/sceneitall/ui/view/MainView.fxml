@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.northeastern.cs3100.sceneitall.ui.controller.MainViewController"
+            prefWidth="1200" prefHeight="800"
+            styleClass="main-view">
+
+    <!-- Left sidebar navigation -->
+    <left>
+        <VBox styleClass="sidebar" spacing="4" prefWidth="220">
+            <padding><Insets top="16" right="8" bottom="16" left="8"/></padding>
+
+            <Label text="SceneItAll" styleClass="app-title"
+                   accessibleText="SceneItAll Smart Home Control"/>
+
+            <Separator/>
+
+            <Button fx:id="dashboardBtn" text="Dashboard" styleClass="nav-button"
+                    accessibleText="Navigate to Area Dashboard"
+                    onAction="#showDashboard" maxWidth="Infinity"/>
+            <Button fx:id="scenesBtn" text="Scenes" styleClass="nav-button"
+                    accessibleText="Navigate to Scene Builder"
+                    onAction="#showScenes" maxWidth="Infinity"/>
+            <Button fx:id="devicesBtn" text="Devices" styleClass="nav-button"
+                    accessibleText="Navigate to Device Setup and Control"
+                    onAction="#showDevices" maxWidth="Infinity"/>
+            <Button fx:id="automationsBtn" text="Automations" styleClass="nav-button"
+                    accessibleText="Navigate to Schedule and Automation Rules"
+                    onAction="#showAutomations" maxWidth="Infinity"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator/>
+            <Button fx:id="themeToggleBtn" text="Toggle Theme" styleClass="nav-button"
+                    accessibleText="Switch between light and dark theme"
+                    onAction="#toggleTheme" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <!-- Center content area (views are loaded here) -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <Label text="Select a section from the sidebar to get started."
+                   styleClass="placeholder-text"
+                   accessibleText="No section selected. Use the sidebar to navigate."/>
+        </StackPane>
+    </center>
+
+</BorderPane>

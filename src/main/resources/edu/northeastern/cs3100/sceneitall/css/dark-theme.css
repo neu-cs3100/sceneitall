@@ -1,0 +1,41 @@
+/* SceneItAll — Dark Theme */
+
+.root {
+    -fx-base: #1e1e1e;
+    -fx-background: #2d2d2d;
+    -fx-accent: #5b9cf5;
+    -fx-focus-color: #5b9cf5;
+    -fx-faint-focus-color: rgba(91, 156, 245, 0.3);
+}
+
+.sidebar {
+    -fx-background-color: #252525;
+    -fx-border-color: #3a3a3a;
+}
+
+.app-title {
+    -fx-text-fill: #e0e0e0;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cccccc;
+}
+
+.nav-button:hover {
+    -fx-background-color: #3a3a3a;
+}
+
+.placeholder-text {
+    -fx-text-fill: #777777;
+}
+
+.device-card {
+    -fx-background-color: #333333;
+    -fx-border-color: #444444;
+}
+
+.scene-card {
+    -fx-background-color: #333333;
+    -fx-border-color: #444444;
+}

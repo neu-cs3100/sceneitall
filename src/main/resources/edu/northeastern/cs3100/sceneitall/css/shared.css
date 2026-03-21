@@ -1,0 +1,73 @@
+/* SceneItAll — Shared Styles */
+
+.main-view {
+    -fx-font-family: "System";
+}
+
+.sidebar {
+    -fx-background-color: derive(-fx-base, -10%);
+    -fx-border-color: derive(-fx-base, -20%);
+    -fx-border-width: 0 1 0 0;
+}
+
+.app-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0 8 8;
+}
+
+.nav-button {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 16;
+    -fx-font-size: 14px;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: derive(-fx-base, -5%);
+}
+
+.nav-button:focused {
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+}
+
+.content-area {
+    -fx-padding: 24;
+}
+
+.placeholder-text {
+    -fx-font-size: 18px;
+    -fx-text-fill: #888888;
+}
+
+/* Device cards */
+.device-card {
+    -fx-background-color: -fx-background;
+    -fx-border-color: derive(-fx-base, -15%);
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 4, 0, 0, 1);
+}
+
+.device-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);
+}
+
+/* Scene cards */
+.scene-card {
+    -fx-background-color: -fx-background;
+    -fx-border-color: derive(-fx-base, -15%);
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+
+/* Focus indicators for accessibility */
+.button:focused, .text-field:focused, .slider:focused, .toggle-button:focused {
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 2;
+}
