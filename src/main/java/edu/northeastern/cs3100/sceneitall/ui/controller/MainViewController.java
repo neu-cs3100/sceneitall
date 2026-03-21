@@ -1,9 +1,16 @@
 package edu.northeastern.cs3100.sceneitall.ui.controller;
 
+import edu.northeastern.cs3100.sceneitall.SceneItAllApp;
+import edu.northeastern.cs3100.sceneitall.config.AppConfig;
+import edu.northeastern.cs3100.sceneitall.ui.viewmodel.SceneBuilderViewModel;
+import edu.northeastern.cs3100.sceneitall.ui.viewmodel.SceneListViewModel;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+
+import java.io.IOException;
 
 /**
  * Thin controller for the main application shell.
@@ -31,7 +38,7 @@ public class MainViewController {
 
     @FXML
     private void showScenes() {
-        setContent("Scenes", "Scene Builder — coming soon");
+        showSceneList();
     }
 
     @FXML
@@ -59,6 +66,67 @@ public class MainViewController {
                 "/edu/northeastern/cs3100/sceneitall/css/%s.css".formatted(newTheme));
         if (resource != null) {
             stylesheets.addFirst(resource.toExternalForm());
+        }
+    }
+
+    private void showSceneList() {
+        try {
+            AppConfig config = SceneItAllApp.getAppConfig();
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/edu/northeastern/cs3100/sceneitall/ui/view/SceneListView.fxml"));
+            javafx.scene.Parent view = loader.load();
+
+            SceneListController controller = loader.getController();
+            SceneListViewModel viewModel = new SceneListViewModel(
+                    config.sceneService(), config.areaService());
+
+            viewModel.setOnNewScene(this::showSceneBuilder);
+            viewModel.setOnEditScene(this::showSceneBuilderForEdit);
+
+            controller.setViewModel(viewModel);
+
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(view);
+        } catch (IOException e) {
+            setContent("Scenes", "Error loading scene list: " + e.getMessage());
+        }
+    }
+
+    private void showSceneBuilder() {
+        showSceneBuilderInternal(null);
+    }
+
+    private void showSceneBuilderForEdit(String sceneId) {
+        showSceneBuilderInternal(sceneId);
+    }
+
+    private void showSceneBuilderInternal(String sceneId) {
+        try {
+            AppConfig config = SceneItAllApp.getAppConfig();
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/edu/northeastern/cs3100/sceneitall/ui/view/SceneBuilderView.fxml"));
+            javafx.scene.Parent view = loader.load();
+
+            SceneBuilderController controller = loader.getController();
+            SceneBuilderViewModel viewModel = new SceneBuilderViewModel(
+                    config.sceneService(), config.deviceService(), config.areaService());
+
+            viewModel.setOnSaveComplete(this::showSceneList);
+            controller.setCancelCallback(this::showSceneList);
+            controller.setViewModel(viewModel);
+
+            if (sceneId != null) {
+                viewModel.initEditScene(sceneId);
+            } else {
+                viewModel.initNewScene();
+            }
+
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(view);
+        } catch (IOException e) {
+            setContent("Scenes", "Error loading scene builder: " + e.getMessage());
         }
     }
 
