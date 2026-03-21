@@ -6,5 +6,6 @@ package net.sceneitall.config;
 public enum AdapterType {
     IN_MEMORY,
     HOME_ASSISTANT,
-    LUTRON
+    LUTRON,
+    SIMULATOR
 }

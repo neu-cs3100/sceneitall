@@ -1,14 +1,18 @@
 package net.sceneitall.config;
 
+import javafx.application.Platform;
 import net.sceneitall.adapter.homeassistant.HomeAssistantConfig;
 import net.sceneitall.adapter.homeassistant.HomeAssistantDeviceGateway;
 import net.sceneitall.adapter.inmemory.*;
 import net.sceneitall.adapter.lutron.LutronLeapConfig;
 import net.sceneitall.adapter.lutron.LutronLeapConnection;
 import net.sceneitall.adapter.lutron.LutronLeapDeviceGateway;
+import net.sceneitall.adapter.simulator.SimulatorDeviceGateway;
+import net.sceneitall.adapter.simulator.SimulatorGui;
 import net.sceneitall.domain.port.*;
 import net.sceneitall.domain.service.*;
 
+import java.nio.file.Path;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -75,6 +79,14 @@ public class AppConfig {
                 LutronLeapConfig lutronConfig = new LutronLeapConfig(host, port, certPath, keyPath, caPath);
                 LutronLeapConnection connection = new LutronLeapConnection(lutronConfig);
                 deviceGateway = new LutronLeapDeviceGateway(connection);
+            }
+            case SIMULATOR -> {
+                String configPathStr = System.getProperty("sceneitall.simulator.config");
+                Path configPath = configPathStr != null ? Path.of(configPathStr) : null;
+                var simGateway = new SimulatorDeviceGateway(configPath);
+                deviceGateway = simGateway;
+                // Open simulator GUI on JavaFX thread
+                Platform.runLater(() -> new SimulatorGui(simGateway).show());
             }
         }
     }

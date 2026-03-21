@@ -1,0 +1,74 @@
+{
+  "devices": [
+    {
+      "id": "sim-lr-light-1",
+      "name": "Living Room Overhead",
+      "type": "DIMMABLE_LIGHT",
+      "areaId": "living-room",
+      "state": { "type": "light", "on": true, "brightness": 80, "color": null }
+    },
+    {
+      "id": "sim-lr-light-2",
+      "name": "Living Room Lamp",
+      "type": "RGBW_LIGHT",
+      "areaId": "living-room",
+      "state": { "type": "light", "on": true, "brightness": 60, "color": "#FFE4B5" }
+    },
+    {
+      "id": "sim-lr-fan",
+      "name": "Ceiling Fan",
+      "type": "FAN",
+      "areaId": "living-room",
+      "state": { "type": "fan", "on": true, "speed": 2 }
+    },
+    {
+      "id": "sim-lr-shade-1",
+      "name": "Front Window Shade",
+      "type": "SHADE",
+      "areaId": "living-room",
+      "state": { "type": "shade", "position": 75 }
+    },
+    {
+      "id": "sim-br-light",
+      "name": "Bedroom Light",
+      "type": "DIMMABLE_LIGHT",
+      "areaId": "bedroom",
+      "state": { "type": "light", "on": false, "brightness": 0, "color": null }
+    },
+    {
+      "id": "sim-br-fan",
+      "name": "Bedroom Fan",
+      "type": "FAN",
+      "areaId": "bedroom",
+      "state": { "type": "fan", "on": false, "speed": 0 }
+    },
+    {
+      "id": "sim-br-shade",
+      "name": "Bedroom Blinds",
+      "type": "SHADE",
+      "areaId": "bedroom",
+      "state": { "type": "shade", "position": 0 }
+    },
+    {
+      "id": "sim-kt-light",
+      "name": "Kitchen Light",
+      "type": "SWITCHED_LIGHT",
+      "areaId": "kitchen",
+      "state": { "type": "light", "on": true, "brightness": 100, "color": null }
+    },
+    {
+      "id": "sim-of-light",
+      "name": "Desk Lamp",
+      "type": "DIMMABLE_LIGHT",
+      "areaId": "office",
+      "state": { "type": "light", "on": true, "brightness": 90, "color": null }
+    },
+    {
+      "id": "sim-of-shade",
+      "name": "Office Blinds",
+      "type": "SHADE",
+      "areaId": "office",
+      "state": { "type": "shade", "position": 50 }
+    }
+  ]
+}
