@@ -38,7 +38,13 @@ public class AreaService {
     }
 
     public List<Area> getChildAreas(String parentId) {
-        throw new UnsupportedOperationException("TODO: implement in agent phase");
+        return areaRepository.findById(parentId)
+                .map(area -> area.getChildAreaIds().stream()
+                        .map(areaRepository::findById)
+                        .filter(java.util.Optional::isPresent)
+                        .map(java.util.Optional::get)
+                        .toList())
+                .orElse(List.of());
     }
 
     /** Get all areas as a flat list (for dropdowns, tree views, etc.) */

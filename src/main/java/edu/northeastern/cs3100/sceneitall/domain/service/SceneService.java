@@ -47,14 +47,26 @@ public class SceneService {
     }
 
     public CompletableFuture<Void> activateScene(String sceneId) {
-        throw new UnsupportedOperationException("TODO: implement in agent phase");
+        return sceneRepository.findSceneById(sceneId)
+                .map(scene -> {
+                    List<CompletableFuture<Void>> futures = scene.getDeviceStates().stream()
+                            .map(dts -> gateway.sendCommand(dts.deviceId(), dts.targetState()))
+                            .toList();
+                    return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
+                })
+                .orElse(CompletableFuture.completedFuture(null));
     }
 
     public CompletableFuture<Void> activateAreaScene(AreaScene areaScene) {
-        throw new UnsupportedOperationException("TODO: implement in agent phase");
+        return activateScene(areaScene.sceneId());
     }
 
     public List<Scene> getScenesForArea(String areaId) {
-        throw new UnsupportedOperationException("TODO: implement in agent phase");
+        List<AreaScene> areaScenes = sceneRepository.findAreaScenesByAreaId(areaId);
+        return areaScenes.stream()
+                .map(as -> sceneRepository.findSceneById(as.sceneId()))
+                .filter(Optional::isPresent)
+                .map(Optional::get)
+                .toList();
     }
 }

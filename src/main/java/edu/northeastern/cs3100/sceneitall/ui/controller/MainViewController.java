@@ -1,13 +1,17 @@
 package edu.northeastern.cs3100.sceneitall.ui.controller;
 
+import edu.northeastern.cs3100.sceneitall.ui.SceneItAllRouter;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 
+import java.util.List;
+
 /**
  * Thin controller for the main application shell.
  * Handles sidebar navigation and theme toggling.
+ * Delegates view loading to SceneItAllRouter.
  */
 public class MainViewController {
 
@@ -17,31 +21,50 @@ public class MainViewController {
     @FXML private Button devicesBtn;
     @FXML private Button automationsBtn;
     @FXML private Button themeToggleBtn;
+    @FXML private Label themeIcon;
+
+    private SceneItAllRouter router;
+    private List<Button> navButtons;
 
     @FXML
     private void initialize() {
+        router = new SceneItAllRouter(contentArea);
+        navButtons = List.of(dashboardBtn, scenesBtn, devicesBtn, automationsBtn);
+
         // Default to dashboard on startup
         showDashboard();
     }
 
     @FXML
     private void showDashboard() {
-        setContent("Dashboard", "Area Dashboard — coming soon");
+        navigateTo("dashboard", dashboardBtn);
     }
 
     @FXML
     private void showScenes() {
-        setContent("Scenes", "Scene Builder — coming soon");
+        navigateTo("scenes", scenesBtn);
     }
 
     @FXML
     private void showDevices() {
-        setContent("Devices", "Device Setup & Control — coming soon");
+        navigateTo("devices", devicesBtn);
     }
 
     @FXML
     private void showAutomations() {
-        setContent("Automations", "Schedule & Automation — coming soon");
+        navigateTo("automations", automationsBtn);
+    }
+
+    private void navigateTo(String route, Button activeButton) {
+        router.navigateTo(route);
+
+        // Update active nav highlight
+        for (Button btn : navButtons) {
+            btn.getStyleClass().remove("nav-active");
+        }
+        if (!activeButton.getStyleClass().contains("nav-active")) {
+            activeButton.getStyleClass().add("nav-active");
+        }
     }
 
     @FXML
@@ -60,13 +83,10 @@ public class MainViewController {
         if (resource != null) {
             stylesheets.addFirst(resource.toExternalForm());
         }
-    }
 
-    private void setContent(String title, String placeholder) {
-        contentArea.getChildren().clear();
-        var label = new Label(placeholder);
-        label.setStyle("-fx-font-size: 18px; -fx-text-fill: #888;");
-        label.setAccessibleText(placeholder);
-        contentArea.getChildren().add(label);
+        // Update theme icon
+        if (themeIcon != null) {
+            themeIcon.setText(isDark ? "\uD83C\uDF19" : "\u2600\uFE0F");
+        }
     }
 }

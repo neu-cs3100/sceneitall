@@ -4,24 +4,40 @@
     -fx-font-family: "System";
 }
 
+/* ============================
+   Sidebar Navigation
+   ============================ */
+
 .sidebar {
     -fx-background-color: derive(-fx-base, -10%);
     -fx-border-color: derive(-fx-base, -20%);
     -fx-border-width: 0 1 0 0;
 }
 
+.sidebar-separator {
+    -fx-padding: 4 0;
+}
+
 .app-title {
-    -fx-font-size: 20px;
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
-    -fx-padding: 8 0 8 8;
+    -fx-padding: 4 0 4 4;
+}
+
+.nav-group {
+    -fx-padding: 0;
 }
 
 .nav-button {
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 10 16;
     -fx-font-size: 14px;
-    -fx-background-radius: 6;
+    -fx-background-radius: 8;
     -fx-cursor: hand;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
 }
 
 .nav-button:hover {
@@ -31,43 +47,253 @@
 .nav-button:focused {
     -fx-border-color: -fx-accent;
     -fx-border-width: 2;
+    -fx-border-radius: 8;
+}
+
+.nav-button .nav-icon {
+    -fx-font-size: 18px;
+    -fx-min-width: 24;
+    -fx-alignment: CENTER;
+}
+
+.nav-button .nav-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+}
+
+.nav-active .nav-label {
+    -fx-font-weight: bold;
+}
+
+.theme-toggle-btn {
+    -fx-padding: 10 16;
+}
+
+/* ============================
+   Content Area
+   ============================ */
+
+.content-area {
+    -fx-padding: 0;
+}
+
+.dashboard-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.dashboard-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.dashboard-root {
+    -fx-padding: 0;
+}
+
+/* ============================
+   Breadcrumb Navigation
+   ============================ */
+
+.breadcrumb-bar {
+    -fx-padding: 0 0 4 0;
+}
+
+.breadcrumb-link {
+    -fx-font-size: 13px;
+    -fx-border-color: transparent;
+    -fx-padding: 0 2;
+}
+
+.breadcrumb-link:focused {
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 1;
+    -fx-border-radius: 3;
+}
+
+.breadcrumb-separator {
+    -fx-font-size: 13px;
+    -fx-padding: 0 2;
+    -fx-text-fill: #999999;
+}
+
+.breadcrumb-current {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 2;
+}
+
+/* ============================
+   Area Title & Scene Selector
+   ============================ */
+
+.area-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.scene-selector {
+    -fx-padding: 4 0;
+}
+
+.apply-scene-btn {
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.apply-scene-btn:focused {
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 2;
     -fx-border-radius: 6;
 }
 
-.content-area {
-    -fx-padding: 24;
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0 4 0;
 }
 
-.placeholder-text {
-    -fx-font-size: 18px;
-    -fx-text-fill: #888888;
+.status-label {
+    -fx-font-size: 13px;
+    -fx-padding: 0 0 4 0;
 }
 
-/* Device cards */
+/* ============================
+   Device Cards
+   ============================ */
+
 .device-card {
     -fx-background-color: -fx-background;
     -fx-border-color: derive(-fx-base, -15%);
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 12;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 4, 0, 0, 1);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 1);
+    -fx-cursor: default;
 }
 
 .device-card:hover {
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0, 0, 2);
 }
 
-/* Scene cards */
+.device-card:focused {
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 2;
+}
+
+.device-icon {
+    -fx-font-size: 28px;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-alignment: CENTER;
+}
+
+.device-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.device-state {
+    -fx-font-size: 12px;
+}
+
+.device-toggle {
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.device-toggle:focused {
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+}
+
+/* ============================
+   Area Tiles (child areas)
+   ============================ */
+
+.area-tile {
+    -fx-background-color: -fx-background;
+    -fx-border-color: derive(-fx-base, -15%);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 14;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 4, 0, 0, 1);
+}
+
+.area-tile:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0, 0, 2);
+}
+
+.area-tile:focused {
+    -fx-border-color: -fx-accent;
+    -fx-border-width: 2;
+}
+
+.area-tile-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.area-tile-detail {
+    -fx-font-size: 12px;
+}
+
+/* ============================
+   Placeholder Views
+   ============================ */
+
+.placeholder-view {
+    -fx-padding: 48;
+}
+
+.placeholder-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.placeholder-text {
+    -fx-font-size: 16px;
+    -fx-text-fill: #888888;
+}
+
+/* ============================
+   Scene Cards
+   ============================ */
+
 .scene-card {
     -fx-background-color: -fx-background;
     -fx-border-color: derive(-fx-base, -15%);
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
     -fx-padding: 16;
 }
 
-/* Focus indicators for accessibility */
-.button:focused, .text-field:focused, .slider:focused, .toggle-button:focused {
+/* ============================
+   Focus Indicators (Accessibility)
+   ============================ */
+
+.button:focused, .text-field:focused, .slider:focused, .toggle-button:focused,
+.combo-box:focused {
     -fx-border-color: -fx-accent;
     -fx-border-width: 2;
+}
+
+/* ============================
+   Scroll Bars
+   ============================ */
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .track,
+.scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
 }

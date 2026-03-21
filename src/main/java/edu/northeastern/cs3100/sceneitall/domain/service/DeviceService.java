@@ -36,11 +36,19 @@ public class DeviceService {
     }
 
     public void assignToArea(Device device, String areaId) {
-        throw new UnsupportedOperationException("TODO: implement in agent phase");
+        device.setAreaId(areaId);
+        areaRepository.findById(areaId).ifPresent(area -> area.addDeviceId(device.getId()));
     }
 
     public List<Device> getDevicesInArea(String areaId) {
-        throw new UnsupportedOperationException("TODO: implement in agent phase");
+        return areaRepository.findById(areaId)
+                .map(area -> {
+                    List<Device> allDevices = gateway.discoverDevices().join();
+                    return allDevices.stream()
+                            .filter(d -> area.getDeviceIds().contains(d.getId()))
+                            .toList();
+                })
+                .orElse(List.of());
     }
 
     public void subscribeToStateChanges(DeviceStateListener listener) {

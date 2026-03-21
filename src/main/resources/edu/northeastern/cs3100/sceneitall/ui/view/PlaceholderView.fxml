@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      alignment="CENTER" spacing="16"
+      styleClass="placeholder-view">
+    <padding><Insets top="48" right="48" bottom="48" left="48"/></padding>
+
+    <Label fx:id="placeholderTitle" text="Coming Soon"
+           styleClass="placeholder-title"
+           accessibleText="Page title"/>
+
+    <Label fx:id="placeholderMessage" text="This section is under construction."
+           styleClass="placeholder-text"
+           accessibleText="This section is under construction"/>
+</VBox>

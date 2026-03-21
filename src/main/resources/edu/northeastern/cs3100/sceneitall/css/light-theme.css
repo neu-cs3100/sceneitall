@@ -6,11 +6,13 @@
     -fx-accent: #1a73e8;
     -fx-focus-color: #1a73e8;
     -fx-faint-focus-color: rgba(26, 115, 232, 0.2);
+    -fx-text-base-color: #1a1a1a;
 }
 
+/* Sidebar */
 .sidebar {
     -fx-background-color: #f0f0f0;
-    -fx-border-color: #d0d0d0;
+    -fx-border-color: #d8d8d8;
 }
 
 .app-title {
@@ -19,23 +21,160 @@
 
 .nav-button {
     -fx-background-color: transparent;
-    -fx-text-fill: #333333;
+    -fx-text-fill: #444444;
+}
+
+.nav-button .nav-label {
+    -fx-text-fill: #444444;
+}
+
+.nav-button .nav-icon {
+    -fx-text-fill: #666666;
 }
 
 .nav-button:hover {
-    -fx-background-color: #e0e0e0;
+    -fx-background-color: #e2e2e2;
+}
+
+.nav-active {
+    -fx-background-color: #dbeafe;
+}
+
+.nav-active .nav-label {
+    -fx-text-fill: #1a56b8;
+}
+
+.nav-active .nav-icon {
+    -fx-text-fill: #1a56b8;
+}
+
+.nav-active:hover {
+    -fx-background-color: #c8dbfa;
+}
+
+/* Breadcrumbs */
+.breadcrumb-link {
+    -fx-text-fill: #1a73e8;
+}
+
+.breadcrumb-separator {
+    -fx-text-fill: #999999;
+}
+
+.breadcrumb-current {
+    -fx-text-fill: #333333;
+}
+
+/* Area title */
+.area-title {
+    -fx-text-fill: #1a1a1a;
+}
+
+.section-title {
+    -fx-text-fill: #333333;
+}
+
+/* Status label */
+.status-label {
+    -fx-text-fill: #1a73e8;
+}
+
+/* Device cards */
+.device-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+}
+
+.device-on {
+    -fx-background-color: #f0f7ff;
+    -fx-border-color: #b3d4fc;
+}
+
+.device-off {
+    -fx-background-color: #fafafa;
+    -fx-border-color: #e8e8e8;
+}
+
+.device-name {
+    -fx-text-fill: #1a1a1a;
+}
+
+.device-state {
+    -fx-text-fill: #666666;
+}
+
+.device-toggle {
+    -fx-background-color: #1a73e8;
+    -fx-text-fill: #ffffff;
+}
+
+.device-toggle:hover {
+    -fx-background-color: #1557b0;
+}
+
+/* Device type card accents */
+.device-card-light.device-on {
+    -fx-border-color: #f0c040;
+}
+
+.device-card-fan.device-on {
+    -fx-border-color: #40b0e0;
+}
+
+.device-card-shade.device-on {
+    -fx-border-color: #60c060;
+}
+
+/* Area tiles */
+.area-tile {
+    -fx-background-color: #f8f8ff;
+    -fx-border-color: #d0d8e8;
+}
+
+.area-tile:hover {
+    -fx-background-color: #eef2ff;
+}
+
+.area-tile-name {
+    -fx-text-fill: #1a1a1a;
+}
+
+.area-tile-detail {
+    -fx-text-fill: #777777;
+}
+
+/* Apply scene button */
+.apply-scene-btn {
+    -fx-background-color: #1a73e8;
+    -fx-text-fill: #ffffff;
+}
+
+.apply-scene-btn:hover {
+    -fx-background-color: #1557b0;
+}
+
+/* Placeholder */
+.placeholder-title {
+    -fx-text-fill: #333333;
 }
 
 .placeholder-text {
     -fx-text-fill: #888888;
 }
 
-.device-card {
+/* Scene card */
+.scene-card {
     -fx-background-color: #ffffff;
     -fx-border-color: #e0e0e0;
 }
 
-.scene-card {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #e0e0e0;
+/* Scroll bars */
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #c0c0c0;
+}
+
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #a0a0a0;
 }
