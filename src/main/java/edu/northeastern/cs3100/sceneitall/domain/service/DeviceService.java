@@ -36,19 +36,33 @@ public class DeviceService {
     }
 
     public void assignToArea(Device device, String areaId) {
+        // Remove device from its current area if it has one
+        String currentAreaId = device.getAreaId();
+        if (currentAreaId != null) {
+            areaRepository.findById(currentAreaId).ifPresent(oldArea -> {
+                oldArea.removeDeviceId(device.getId());
+                areaRepository.save(oldArea);
+            });
+        }
+
+        // Set the new area on the device
         device.setAreaId(areaId);
-        areaRepository.findById(areaId).ifPresent(area -> area.addDeviceId(device.getId()));
+
+        // Add device to the new area's device list
+        if (areaId != null) {
+            areaRepository.findById(areaId).ifPresent(newArea -> {
+                if (!newArea.getDeviceIds().contains(device.getId())) {
+                    newArea.addDeviceId(device.getId());
+                }
+                areaRepository.save(newArea);
+            });
+        }
     }
 
     public List<Device> getDevicesInArea(String areaId) {
-        return areaRepository.findById(areaId)
-                .map(area -> {
-                    List<Device> allDevices = gateway.discoverDevices().join();
-                    return allDevices.stream()
-                            .filter(d -> area.getDeviceIds().contains(d.getId()))
-                            .toList();
-                })
-                .orElse(List.of());
+        return gateway.discoverDevices().join().stream()
+                .filter(d -> areaId.equals(d.getAreaId()))
+                .toList();
     }
 
     public void subscribeToStateChanges(DeviceStateListener listener) {

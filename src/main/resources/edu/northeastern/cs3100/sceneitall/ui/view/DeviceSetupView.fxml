@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.northeastern.cs3100.sceneitall.ui.controller.DeviceSetupController"
+      spacing="16" alignment="TOP_CENTER"
+      styleClass="device-setup-view">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <!-- Header -->
+    <Label text="Device Setup" styleClass="view-title"
+           accessibleText="Device Setup screen"
+           accessibleHelp="Discover and configure new smart home devices"/>
+
+    <!-- Status message -->
+    <Label fx:id="statusLabel" styleClass="status-label"
+           accessibleText="Status message"
+           accessibleHelp="Shows the current status of device discovery"/>
+
+    <!-- Error message -->
+    <Label fx:id="errorLabel" styleClass="error-label"
+           accessibleText="Error message"
+           accessibleHelp="Shows error messages if something goes wrong"/>
+
+    <!-- Discovery controls -->
+    <HBox spacing="12" alignment="CENTER">
+        <Button fx:id="discoverBtn" text="Discover Devices"
+                onAction="#onDiscover"
+                accessibleText="Discover Devices"
+                accessibleHelp="Start scanning your network for smart home devices"/>
+        <ProgressIndicator fx:id="progressIndicator"
+                           prefWidth="24" prefHeight="24"
+                           visible="false" managed="false"
+                           accessibleText="Searching for devices"
+                           accessibleHelp="Progress indicator shown while device discovery is running"/>
+    </HBox>
+
+    <!-- No devices found message -->
+    <Label fx:id="noDevicesLabel" text="No devices found. Check your network and try again."
+           visible="false" managed="false" styleClass="warning-label"
+           accessibleText="No devices found"
+           accessibleHelp="No smart home devices were detected on your network"/>
+
+    <!-- Discovered devices list -->
+    <VBox spacing="8" VBox.vgrow="ALWAYS">
+        <Label text="Discovered Devices:" styleClass="section-label"
+               accessibleText="Discovered Devices list"
+               accessibleHelp="List of devices found during network scan"/>
+        <ListView fx:id="deviceListView" VBox.vgrow="ALWAYS"
+                  accessibleText="Discovered devices"
+                  accessibleHelp="Select a device from this list to set it up"/>
+    </VBox>
+
+    <!-- Setup form (shown when device selected) -->
+    <VBox fx:id="setupForm" spacing="12" visible="false" managed="false"
+          styleClass="setup-form">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+        <Label text="Configure Device" styleClass="section-label"
+               accessibleText="Configure Device section"
+               accessibleHelp="Edit the name and area assignment for the selected device"/>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Name:" prefWidth="60"
+                   accessibleText="Device name label"/>
+            <TextField fx:id="nameField" prefWidth="250"
+                       accessibleText="Device name"
+                       accessibleHelp="Enter a friendly name for this device"/>
+        </HBox>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Area:" prefWidth="60"
+                   accessibleText="Area assignment label"/>
+            <ComboBox fx:id="areaComboBox" prefWidth="250"
+                      accessibleText="Area assignment"
+                      accessibleHelp="Select which room or area this device belongs to"/>
+        </HBox>
+
+        <Button fx:id="addDeviceBtn" text="Add Device"
+                onAction="#onAddDevice"
+                styleClass="primary-button"
+                accessibleText="Add Device"
+                accessibleHelp="Confirm the device setup with the given name and area"/>
+    </VBox>
+
+    <!-- Setup complete panel -->
+    <VBox fx:id="completePanel" spacing="12" alignment="CENTER"
+          visible="false" managed="false" styleClass="complete-panel">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+        <Label fx:id="successLabel" styleClass="success-label"
+               accessibleText="Setup success message"
+               accessibleHelp="Confirmation that the device was set up successfully"/>
+
+        <HBox spacing="12" alignment="CENTER">
+            <Button fx:id="setupAnotherBtn" text="Set Up Another"
+                    onAction="#onSetupAnother"
+                    accessibleText="Set Up Another device"
+                    accessibleHelp="Return to the device list to set up another device"/>
+            <Button fx:id="goToDashboardBtn" text="Go to Dashboard"
+                    onAction="#onGoToDashboard"
+                    accessibleText="Go to Dashboard"
+                    accessibleHelp="Navigate back to the main dashboard"/>
+        </HBox>
+    </VBox>
+</VBox>

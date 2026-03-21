@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.northeastern.cs3100.sceneitall.ui.controller.DeviceControlController"
+            fitToWidth="true"
+            styleClass="device-control-view">
+
+    <VBox spacing="16" alignment="TOP_LEFT">
+        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+        <!-- Header -->
+        <Label text="Device Control" styleClass="view-title"
+               accessibleText="Device Control screen"
+               accessibleHelp="View and control a single smart home device"/>
+
+        <!-- Status/Error messages -->
+        <Label fx:id="statusLabel" styleClass="status-label"
+               accessibleText="Status message"
+               accessibleHelp="Shows the result of the last action"/>
+        <Label fx:id="errorLabel" styleClass="error-label"
+               accessibleText="Error message"
+               accessibleHelp="Shows error messages"/>
+
+        <!-- Device Info Section -->
+        <VBox spacing="8" styleClass="info-section">
+            <Label text="Device Information" styleClass="section-label"
+                   accessibleText="Device Information section"/>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Name:" prefWidth="80"
+                       accessibleText="Device name label"/>
+                <TextField fx:id="nameField" prefWidth="250"
+                           accessibleText="Device name"
+                           accessibleHelp="Edit the device name"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Type:" prefWidth="80"
+                       accessibleText="Device type label"/>
+                <Label fx:id="typeLabel"
+                       accessibleText="Device type"
+                       accessibleHelp="The type of this device"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Area:" prefWidth="80"
+                       accessibleText="Area assignment label"/>
+                <ComboBox fx:id="areaComboBox" prefWidth="250"
+                          accessibleText="Area assignment"
+                          accessibleHelp="Reassign this device to a different room or area"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Status:" prefWidth="80"
+                       accessibleText="Availability status label"/>
+                <Label fx:id="availabilityLabel"
+                       accessibleText="Device availability"
+                       accessibleHelp="Whether the device is currently reachable"/>
+            </HBox>
+
+            <Button fx:id="saveChangesBtn" text="Save Changes"
+                    onAction="#onSaveChanges"
+                    accessibleText="Save Changes"
+                    accessibleHelp="Save name and area changes for this device"/>
+        </VBox>
+
+        <Separator/>
+
+        <!-- Control Section -->
+        <VBox spacing="12" styleClass="control-section">
+            <Label text="Controls" styleClass="section-label"
+                   accessibleText="Device Controls section"/>
+
+            <!-- Power Toggle (shown for lights and fans) -->
+            <HBox fx:id="powerToggleBox" spacing="12" alignment="CENTER_LEFT">
+                <ToggleButton fx:id="powerToggle" text="OFF"
+                              prefWidth="120" prefHeight="50"
+                              onAction="#onPowerToggle"
+                              accessibleText="Power toggle"
+                              accessibleHelp="Turn the device on or off"/>
+                <Label fx:id="powerStatusLabel" text="OFF"
+                       accessibleText="Power state"
+                       accessibleHelp="Indicates whether the device is currently on or off"/>
+            </HBox>
+
+            <!-- Light Controls: Brightness -->
+            <VBox fx:id="brightnessBox" spacing="4" visible="false" managed="false">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="Brightness:" prefWidth="80"
+                           accessibleText="Brightness control label"/>
+                    <Slider fx:id="brightnessSlider" min="0" max="100"
+                            prefWidth="250" showTickLabels="true" showTickMarks="true"
+                            majorTickUnit="25" minorTickCount="4"
+                            accessibleText="Brightness slider"
+                            accessibleHelp="Adjust the brightness level from 0 to 100 percent"/>
+                    <Label fx:id="brightnessValueLabel"
+                           accessibleText="Brightness percentage"
+                           accessibleHelp="Current brightness level as a percentage"/>
+                </HBox>
+            </VBox>
+
+            <!-- Light Controls: Color (RGBW only) -->
+            <HBox fx:id="colorBox" spacing="8" alignment="CENTER_LEFT"
+                  visible="false" managed="false">
+                <Label text="Color:" prefWidth="80"
+                       accessibleText="Color control label"/>
+                <TextField fx:id="colorField" prefWidth="120" promptText="#RRGGBB"
+                           accessibleText="Color hex value"
+                           accessibleHelp="Enter a hex color code like #FF8800 for RGBW light control"/>
+                <Button fx:id="applyColorBtn" text="Apply"
+                        onAction="#onApplyControl"
+                        accessibleText="Apply color"
+                        accessibleHelp="Apply the entered color to the RGBW light"/>
+            </HBox>
+
+            <!-- Fan Controls: Speed selector -->
+            <VBox fx:id="fanSpeedBox" spacing="4" visible="false" managed="false">
+                <Label text="Fan Speed:"
+                       accessibleText="Fan speed control label"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <RadioButton fx:id="speed1" text="1 - Low"
+                                 accessibleText="Fan speed 1"
+                                 accessibleHelp="Set fan to low speed"/>
+                    <RadioButton fx:id="speed2" text="2 - Medium"
+                                 accessibleText="Fan speed 2"
+                                 accessibleHelp="Set fan to medium speed"/>
+                    <RadioButton fx:id="speed3" text="3 - High"
+                                 accessibleText="Fan speed 3"
+                                 accessibleHelp="Set fan to high speed"/>
+                    <RadioButton fx:id="speed4" text="4 - Max"
+                                 accessibleText="Fan speed 4"
+                                 accessibleHelp="Set fan to maximum speed"/>
+                </HBox>
+            </VBox>
+
+            <!-- Shade Controls: Position slider -->
+            <VBox fx:id="shadePositionBox" spacing="4" visible="false" managed="false">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label text="Position:" prefWidth="80"
+                           accessibleText="Shade position control label"/>
+                    <Slider fx:id="shadeSlider" min="0" max="100"
+                            prefWidth="250" showTickLabels="true" showTickMarks="true"
+                            majorTickUnit="25" minorTickCount="4"
+                            accessibleText="Shade position slider"
+                            accessibleHelp="Adjust the shade position from 0 percent closed to 100 percent open"/>
+                    <Label fx:id="shadePositionLabel" text="Closed"
+                           accessibleText="Shade position indicator"
+                           accessibleHelp="Shows whether the shade is closed, open, or at a specific percentage"/>
+                </HBox>
+            </VBox>
+
+            <!-- Apply button for slider/speed controls -->
+            <Button fx:id="applyControlBtn" text="Apply Control"
+                    onAction="#onApplyControl"
+                    styleClass="primary-button"
+                    accessibleText="Apply Control"
+                    accessibleHelp="Send the current control settings to the device"/>
+        </VBox>
+    </VBox>
+</ScrollPane>
