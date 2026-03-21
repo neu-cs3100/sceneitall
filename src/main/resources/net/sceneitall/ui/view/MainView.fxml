@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="net.sceneitall.ui.controller.MainViewController"
+            prefWidth="1200" prefHeight="800"
+            styleClass="main-view">
+
+    <!-- Left sidebar navigation -->
+    <left>
+        <VBox styleClass="sidebar" spacing="4" prefWidth="220" minWidth="200">
+            <padding><Insets top="16" right="8" bottom="16" left="8"/></padding>
+
+            <!-- App title -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <padding><Insets top="4" right="8" bottom="12" left="8"/></padding>
+                <Label text="SceneItAll" styleClass="app-title"
+                       accessibleText="SceneItAll Smart Home Control"/>
+            </HBox>
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <!-- Navigation buttons with icons -->
+            <VBox spacing="2" styleClass="nav-group">
+                <padding><Insets top="8" right="0" bottom="8" left="0"/></padding>
+
+                <Button fx:id="dashboardBtn" styleClass="nav-button, nav-active"
+                        accessibleText="Navigate to Area Dashboard"
+                        accessibleHelp="Shows all areas and devices on the dashboard"
+                        onAction="#showDashboard" maxWidth="Infinity">
+                    <graphic>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="&#x1F3E0;" styleClass="nav-icon"/>
+                            <Label text="Dashboard" styleClass="nav-label"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="scenesBtn" styleClass="nav-button"
+                        accessibleText="Navigate to Scene Builder"
+                        accessibleHelp="Create and manage lighting scenes"
+                        onAction="#showScenes" maxWidth="Infinity">
+                    <graphic>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="&#x1F3AC;" styleClass="nav-icon"/>
+                            <Label text="Scenes" styleClass="nav-label"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="devicesBtn" styleClass="nav-button"
+                        accessibleText="Navigate to Device Setup and Control"
+                        accessibleHelp="View and configure all connected devices"
+                        onAction="#showDevices" maxWidth="Infinity">
+                    <graphic>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="&#x1F50C;" styleClass="nav-icon"/>
+                            <Label text="Devices" styleClass="nav-label"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="automationsBtn" styleClass="nav-button"
+                        accessibleText="Navigate to Schedule and Automation Rules"
+                        accessibleHelp="Set up automated rules and schedules"
+                        onAction="#showAutomations" maxWidth="Infinity">
+                    <graphic>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="&#x23F0;" styleClass="nav-icon"/>
+                            <Label text="Automations" styleClass="nav-label"/>
+                        </HBox>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <!-- Spacer pushes theme toggle to bottom -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <!-- Theme toggle at bottom -->
+            <Button fx:id="themeToggleBtn" styleClass="nav-button, theme-toggle-btn"
+                    accessibleText="Switch between light and dark theme"
+                    accessibleHelp="Toggles the application color scheme"
+                    onAction="#toggleTheme" maxWidth="Infinity">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label fx:id="themeIcon" text="&#x1F319;" styleClass="nav-icon"/>
+                        <Label text="Toggle Theme" styleClass="nav-label"/>
+                    </HBox>
+                </graphic>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- Center content area (views are loaded here by the Router) -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+
+</BorderPane>

@@ -4,7 +4,7 @@ plugins {
     id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
-group = 'edu.northeastern.cs3100'
+group = 'net.sceneitall'
 version = '1.0-SNAPSHOT'
 
 java {
@@ -36,7 +36,7 @@ dependencies {
 }
 
 application {
-    mainClass = 'edu.northeastern.cs3100.sceneitall.SceneItAllApp'
+    mainClass = 'net.sceneitall.SceneItAllApp'
 }
 
 run {

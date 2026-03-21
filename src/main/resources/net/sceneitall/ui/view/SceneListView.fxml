@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="net.sceneitall.ui.controller.SceneListController"
+      spacing="16" styleClass="content-area"
+      accessibleText="Scene list view">
+
+    <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="Scenes" styleClass="app-title"
+               accessibleText="Scenes heading"
+               accessibleHelp="List of all saved scenes"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="newSceneBtn" text="+ New Scene" styleClass="nav-button"
+                accessibleText="Create new scene"
+                accessibleHelp="Opens the scene builder wizard to create a new scene"
+                onAction="#onNewScene"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Status message -->
+    <Label fx:id="statusLabel" styleClass="placeholder-text"
+           accessibleText="Status message"
+           accessibleHelp="Displays the current status of scene operations"/>
+
+    <!-- Scene list -->
+    <TableView fx:id="sceneTable" VBox.vgrow="ALWAYS"
+               accessibleText="Scene list table"
+               accessibleHelp="Table showing all saved scenes with their details">
+
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Name" prefWidth="200"
+                         accessibleText="Scene name column"/>
+            <TableColumn fx:id="deviceCountColumn" text="Devices" prefWidth="100"
+                         accessibleText="Device count column"/>
+            <TableColumn fx:id="areaColumn" text="Area" prefWidth="150"
+                         accessibleText="Assigned area column"/>
+            <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="300"
+                         accessibleText="Actions column"/>
+        </columns>
+
+        <placeholder>
+            <Label text="No scenes yet. Click '+ New Scene' to create one."
+                   accessibleText="No scenes available"
+                   accessibleHelp="The scene list is empty. Use the New Scene button to create a scene."/>
+        </placeholder>
+    </TableView>
+
+</VBox>
